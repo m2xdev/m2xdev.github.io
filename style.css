@@ -5,6 +5,7 @@
   --card: #ffffff;      /* Белые карточки */
   --accent: #0284c7;    /* Ледяной синий */
   --border: #bae6fd;
+  --glow: rgba(2, 132, 199, 0.15);
 }
 
 /* Тёмная тема (включается через JS) */
@@ -14,13 +15,14 @@ body.dark {
   --card: #1c2541;      /* Темно-синие карточки */
   --accent: #38bdf8;    /* Яркий неоновый лед */
   --border: #334155;
+  --glow: rgba(56, 189, 248, 0.18);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Fira Code', monospace; /* Самый надежный шрифт, есть везде */
-  font-style: normal; /* Принудительно убираем курсив */
+  font-family: 'Fira Code', monospace;
+  font-style: normal;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -33,7 +35,7 @@ body {
 
 .profile {
   width: 100%;
-  max-width: 640px;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -50,13 +52,15 @@ body {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  border: 4px solid var(--accent);
+  border: 3px solid var(--accent);
   object-fit: cover;
+  box-shadow: 0 0 20px var(--glow);
 }
 
 .profile__header h1 {
   margin: 16px 0 6px;
-  font-size: 1.8rem;
+  font-size: 1.85rem;
+  letter-spacing: 0.5px;
 }
 
 .tagline {
@@ -64,19 +68,35 @@ body {
   font-size: 0.95rem;
 }
 
-/* Карточки */
+/* Карточки в стиле терминала */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 22px;
-  transition: background 0.3s, border-color 0.3s;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--glow);
 }
 
 .card h2 {
-  font-size: 1.15rem;
-  margin-bottom: 12px;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
   color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h2::before {
+  content: "$";
+  opacity: 0.7;
 }
 
 .card p { line-height: 1.6; }
@@ -90,11 +110,19 @@ body {
 }
 
 .skills li {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.skills li:hover {
   background: var(--accent);
   color: #fff;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.9rem;
+  transform: translateY(-2px);
 }
 
 /* Ссылки */
@@ -110,6 +138,7 @@ body {
   border: 1px solid var(--border);
   padding: 8px 16px;
   border-radius: 8px;
+  font-size: 0.9rem;
   transition: all 0.2s;
 }
 
@@ -117,6 +146,7 @@ body {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-2px);
+  box-shadow: 0 0 12px var(--glow);
 }
 
 /* Футер */
@@ -140,7 +170,7 @@ footer {
 #lang-select {
   height: 44px;
   padding: 0 10px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--text);
@@ -148,6 +178,11 @@ footer {
   font-size: 0.85rem;
   cursor: pointer;
   outline: none;
+  transition: border-color 0.2s;
+}
+
+#lang-select:hover {
+  border-color: var(--accent);
 }
 
 #theme-toggle {
@@ -158,10 +193,13 @@ footer {
   background: var(--card);
   cursor: pointer;
   font-size: 1.2rem;
-  transition: transform 0.2s;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-#theme-toggle:hover { transform: scale(1.1); }
+#theme-toggle:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
 
 /* Кликабельная строка снега */
 .clickable-status {
@@ -171,7 +209,7 @@ footer {
 }
 
 .clickable-status:hover {
-  opacity: 0.75;
+  opacity: 0.8;
   text-decoration: underline;
 }
 
@@ -179,53 +217,68 @@ footer {
 @media (max-width: 480px) {
   .profile__header h1 { font-size: 1.5rem; }
   .avatar { width: 100px; height: 100px; }
+  .card { padding: 18px; }
 }
 
-/* Сетка для проектов */
+/* Сетка для проектов (в стиле ls ~/projects) */
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 15px;
-  margin-top: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
 }
 
 /* Карточка отдельного проекта */
 .project-item {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 15px;
+  padding: 16px;
   border-radius: 10px;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .project-item:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--accent);
+  box-shadow: 0 0 15px var(--glow);
 }
 
 .project-item h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 8px;
   color: var(--accent);
   word-break: break-word;
 }
 
+/* Бейдж языка программирования в проекте */
+.project-lang {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
 .project-item p {
-  font-size: 0.85rem;
-  opacity: 0.8;
-  margin-bottom: 15px;
+  font-size: 0.83rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
   flex-grow: 1;
 }
 
 .project-item a {
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   color: var(--text);
   text-decoration: none;
   border-bottom: 1px dashed var(--accent);
   align-self: flex-start;
+  transition: color 0.2s;
 }
 
 .project-item a:hover {
@@ -239,8 +292,8 @@ footer {
   left: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none; /* Чтобы снег не мешал нажимать на кнопки */
-  z-index: -1; /* Отправляем снег на самый задний план */
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Новогодняя ёлка */
@@ -248,48 +301,48 @@ footer {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  font-size: 70px; /* Размер ёлки */
-  z-index: 100;    /* Чтобы была поверх фона */
-  pointer-events: none; /* Чтобы не мешала кликать */
+  font-size: 70px;
+  z-index: 100;
+  pointer-events: none;
   transition: transform 0.3s ease;
 }
 
-/* Добавим легкое покачивание для ёлки */
 .festive-tree:hover {
   transform: scale(1.1) rotate(5deg);
 }
 
-/* Если в темной теме ёлка сливается, добавим ей неоновое свечение */
 body.dark .festive-tree {
   filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
 }
 
-/* Обертка для аватарки (чтобы шапка привязалась к картинке) */
+/* Обертка для аватарки */
 .avatar-wrapper {
   position: relative;
   display: inline-block;
 }
 
-/* Сама шапка (с использованием эмодзи) */
+/* Шапка Деда Мороза */
 .avatar-wrapper::after {
-  content: '🎅'; /* Вот наш эмодзи */
+  content: '🎅';
   position: absolute;
-  top: -35px; 
+  top: -35px;
   left: 50%;
-  transform: translateX(-50%) rotate(15deg); 
+  transform: translateX(-50%) rotate(15deg);
   font-size: 55px;
   z-index: 10;
-  pointer-events: none; 
-  text-shadow: 0 5px 10px rgba(0,0,0,0.5);
+  pointer-events: none;
+  text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
 }
+
 /* Терминальный статус */
 .terminal-status {
   margin-top: 14px;
   padding: 12px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
   border-radius: 8px;
   font-size: 0.85rem;
   color: var(--accent);
-  line-height: 1.6;
+  line-height: 1.7;
 }
