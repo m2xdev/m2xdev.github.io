@@ -126,11 +126,31 @@ footer {
   opacity: 0.6;
 }
 
-/* Кнопка темы */
-#theme-toggle {
+/* Панель управления (язык + тема) */
+.top-controls {
   position: fixed;
   top: 20px;
   right: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 200;
+}
+
+#lang-select {
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+#theme-toggle {
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -142,6 +162,18 @@ footer {
 }
 
 #theme-toggle:hover { transform: scale(1.1); }
+
+/* Кликабельная строка снега */
+.clickable-status {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.clickable-status:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
 
 /* Мобильная адаптация */
 @media (max-width: 480px) {
