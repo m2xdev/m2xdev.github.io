@@ -250,3 +250,14 @@ body.dark .festive-tree {
   pointer-events: none; 
   text-shadow: 0 5px 10px rgba(0,0,0,0.5);
 }
+/* Терминальный статус */
+.terminal-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  line-height: 1.6;
+}
