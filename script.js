@@ -244,3 +244,88 @@ if (snowToggleText) {
 
 applyLanguage();
 setInterval(updateCountdown, 1000);
+// 9. Кликабельная ёлка с салютом и поздравлением
+var festiveTree = document.querySelector(".festive-tree");
+var sparks = [];
+var sparkColors = ["#38bdf8", "#0284c7", "#ffffff", "#facc15", "#7dd3fc"];
+var treeMessages = {
+  en: "> happy 2027! stay secure 🚀",
+  ru: "> с наступающим 2027! 🛡️",
+  kz: "> 2027 құтты болсын! ✨",
+  zh: "> 2027 新年快乐! 🎉"
+};
+
+// Создаём отдельный слой для искр, чтобы салют работал даже если снег выключен
+var sparkCanvas = document.createElement("canvas");
+sparkCanvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:150;";
+document.body.appendChild(sparkCanvas);
+var sCtx = sparkCanvas.getContext("2d");
+
+function resizeSparkCanvas() {
+  sparkCanvas.width = window.innerWidth;
+  sparkCanvas.height = window.innerHeight;
+}
+resizeSparkCanvas();
+window.addEventListener("resize", resizeSparkCanvas);
+
+function launchSparks(x, y) {
+  for (var i = 0; i < 36; i++) {
+    var angle = Math.random() * Math.PI * 2;
+    var speed = Math.random() * 5 + 2;
+    sparks.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      life: 1,
+      size: Math.random() * 3 + 2,
+      color: sparkColors[Math.floor(Math.random() * sparkColors.length)]
+    });
+  }
+  if (sparks.length <= 36) animateSparks();
+}
+
+function animateSparks() {
+  sCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+  for (var i = sparks.length - 1; i >= 0; i--) {
+    var s = sparks[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.12; // гравитация
+    s.life -= 0.02;
+
+    if (s.life <= 0) {
+      sparks.splice(i, 1);
+      continue;
+    }
+
+    sCtx.globalAlpha = s.life;
+    sCtx.fillStyle = s.color;
+    sCtx.beginPath();
+    sCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    sCtx.fill();
+  }
+  sCtx.globalAlpha = 1;
+  if (sparks.length > 0) {
+    requestAnimationFrame(animateSparks);
+  }
+}
+
+var treeToast = document.createElement("div");
+treeToast.className = "tree-toast";
+document.body.appendChild(treeToast);
+var toastTimer = null;
+
+if (festiveTree) {
+  festiveTree.addEventListener("click", function() {
+    var rect = festiveTree.getBoundingClientRect();
+    launchSparks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+    treeToast.textContent = treeMessages[currentLang] || treeMessages.en;
+    treeToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      treeToast.classList.remove("show");
+    }, 2500);
+  });
+}

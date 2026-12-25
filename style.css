@@ -303,16 +303,45 @@ footer {
   right: 20px;
   font-size: 70px;
   z-index: 100;
-  pointer-events: none;
-  transition: transform 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .festive-tree:hover {
-  transform: scale(1.1) rotate(5deg);
+  transform: scale(1.12) rotate(5deg);
+}
+
+.festive-tree:active {
+  transform: scale(0.95);
 }
 
 body.dark .festive-tree {
   filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
+}
+
+/* Всплывающее поздравление при клике на ёлку */
+.tree-toast {
+  position: fixed;
+  bottom: 105px;
+  right: 20px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  box-shadow: 0 0 16px var(--glow);
+  z-index: 250;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.tree-toast.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Обертка для аватарки */
