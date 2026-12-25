@@ -188,6 +188,35 @@ function updateSnowUI() {
   }
 }
 
+// 8. Таймер до 2027 года
+var countdownEl = document.getElementById("countdown-text");
+var countdownLabels = {
+  en: { prefix: "> 2027_in: ", d: "d ", h: "h ", m: "m ", s: "s", done: "> happy 2027! 🎉" },
+  ru: { prefix: "> до_2027: ", d: "д ", h: "ч ", m: "м ", s: "с", done: "> с 2027 годом! 🎉" },
+  kz: { prefix: "> 2027_дейін: ", d: "к ", h: "сағ ", m: "м ", s: "с", done: "> 2027 құтты болсын! 🎉" },
+  zh: { prefix: "> 距离2027: ", d: "天 ", h: "时 ", m: "分 ", s: "秒", done: "> 2027 新年快乐! 🎉" }
+};
+
+function updateCountdown() {
+  if (!countdownEl) return;
+  var now = new Date();
+  var target = new Date("2027-01-01T00:00:00");
+  var diff = target - now;
+  var L = countdownLabels[currentLang] || countdownLabels.en;
+
+  if (diff <= 0) {
+    countdownEl.textContent = L.done;
+    return;
+  }
+
+  var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  var mins = Math.floor((diff / (1000 * 60)) % 60);
+  var secs = Math.floor((diff / 1000) % 60);
+
+  countdownEl.textContent = L.prefix + days + L.d + hours + L.h + mins + L.m + secs + L.s;
+}
+
 function applyLanguage() {
   var dict = translations[currentLang] || translations.en;
   document.querySelectorAll("[data-i18n]").forEach(function(el) {
@@ -197,6 +226,7 @@ function applyLanguage() {
     }
   });
   updateSnowUI();
+  updateCountdown();
 }
 
 if (snowToggleText) {
@@ -213,3 +243,4 @@ if (snowToggleText) {
 }
 
 applyLanguage();
+setInterval(updateCountdown, 1000);
