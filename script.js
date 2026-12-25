@@ -77,11 +77,10 @@ function drawSnow() {
   }
   ctx.clearRect(0, 0, width, height);
   
-  // Проверяем тему для цвета снега
   if (document.body.classList.contains('dark')) {
     ctx.fillStyle = "rgba(255, 255, 255, 0.8)"; 
   } else {
-    ctx.fillStyle = "rgba(2, 132, 199, 0.8)"; // Сделал снег темнее, чтобы было видно
+    ctx.fillStyle = "rgba(2, 132, 199, 0.8)";
   }
   
   ctx.beginPath();
@@ -110,109 +109,14 @@ window.addEventListener('resize', function() {
 // --- Печатная машинка ---
 if (document.getElementById('typed-text')) {
   new Typed('#typed-text', {
-    strings: ['cybersecurity specialist', 'web developer', 'just learning', 'pentester'], // Фразы, которые будут печататься
-    typeSpeed: 60,   // Скорость печати (мс)
-    backSpeed: 30,   // Скорость стирания
-    backDelay: 2000, // Пауза перед стиранием
-    loop: true       // Зациклить навсегда
-  });
-}
-// 5. Словарь переводов (EN — база)
-var translations = {
-  en: {
-    aboutTitle: "about me",
-    aboutText: "Learning web development and cybersecurity",
-    statusText: "status: building security tools & waiting for 2027",
-    snowOn: "> snow: enabled",
-    snowOff: "> snow: disabled",
-    skillsTitle: "skills",
-    projectsTitle: "My Projects",
-    loadingProjects: "Loading projects...",
-    contactTitle: "Contact me"
-  },
-  ru: {
-    aboutTitle: "обо мне",
-    aboutText: "Изучаю веб-разработку и кибербезопасность",
-    statusText: "статус: пишу инструменты ИБ и жду 2027",
-    snowOn: "> снег: включён",
-    snowOff: "> снег: выключен",
-    skillsTitle: "навыки",
-    projectsTitle: "Мои проекты",
-    loadingProjects: "Загрузка проектов...",
-    contactTitle: "Связаться со мной"
-  },
-  kz: {
-    aboutTitle: "мен туралы",
-    aboutText: "Веб-әзірлеу және киберқауіпсіздікті үйренудемін",
-    statusText: "мәртебе: қауіпсіздік құралдарын жасап, 2027-ні күтудемін",
-    snowOn: "> қар: қосулы",
-    snowOff: "> қар: өшірулі",
-    skillsTitle: "дағдылар",
-    projectsTitle: "Менің жобаларым",
-    loadingProjects: "Жобалар жүктелуде...",
-    contactTitle: "Байланыс"
-  },
-  zh: {
-    aboutTitle: "关于我",
-    aboutText: "正在学习 Web 开发和网络安全",
-    statusText: "状态：构建安全工具，迎接 2027",
-    snowOn: "> 下雪：已开启",
-    snowOff: "> 下雪：已关闭",
-    skillsTitle: "技能",
-    projectsTitle: "我的项目",
-    loadingProjects: "正在加载项目...",
-    contactTitle: "联系我"
-  }
-};
-
-// 6. Переключатель языка
-var currentLang = localStorage.getItem("lang") || "en";
-var langSelect = document.getElementById("lang-select");
-if (langSelect) {
-  langSelect.value = currentLang;
-  langSelect.addEventListener("change", function() {
-    currentLang = langSelect.value;
-    localStorage.setItem("lang", currentLang);
-    applyLanguage();
+    strings: ['cybersecurity specialist', 'web developer', 'just learning', 'pentester'],
+    typeSpeed: 60,
+    backSpeed: 30,
+    backDelay: 2000,
+    loop: true
   });
 }
 
-// 7. Вкл/выкл снега по клику на строку в терминале
-var snowEnabled = localStorage.getItem("snow") !== "off";
-var snowToggleText = document.getElementById("snow-toggle-text");
-
-function updateSnowUI() {
-  var dict = translations[currentLang] || translations.en;
-  if (snowToggleText) {
-    snowToggleText.textContent = snowEnabled ? dict.snowOn : dict.snowOff;
-  }
-}
-
-function applyLanguage() {
-  var dict = translations[currentLang] || translations.en;
-  document.querySelectorAll("[data-i18n]").forEach(function(el) {
-    var key = el.getAttribute("data-i18n");
-    if (dict[key]) {
-      el.textContent = dict[key];
-    }
-  });
-  updateSnowUI();
-}
-
-if (snowToggleText) {
-  snowToggleText.addEventListener("click", function() {
-    snowEnabled = !snowEnabled;
-    localStorage.setItem("snow", snowEnabled ? "on" : "off");
-    updateSnowUI();
-    if (snowEnabled) {
-      drawSnow();
-    } else {
-      ctx.clearRect(0, 0, width, height);
-    }
-  });
-}
-
-applyLanguage();
 // 5. Словарь переводов (EN — база)
 var translations = {
   en: {
