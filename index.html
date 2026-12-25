@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>m2xdev — profile</title>
   
@@ -17,38 +17,44 @@
 </head>
 <body>
 
-  <!-- Кнопка переключения темы (добавил эмодзи) -->
-  <button id="theme-toggle" title="change themes">🌙</button>
+  <!-- Переключатель языка и темы -->
+  <div class="top-controls">
+    <select id="lang-select" title="Change language">
+      <option value="en">EN</option>
+      <option value="ru">RU</option>
+      <option value="kz">KZ</option>
+      <option value="zh">ZH</option>
+    </select>
+    <button id="theme-toggle" title="change themes">🌙</button>
+  </div>
 
   <main class="profile">
     <!-- Аватар и имя -->
     <header class="profile__header">
-  <!-- Обернули аватарку в div для шапки -->
-  <div class="avatar-wrapper">
-    <img src="https://avatars.githubusercontent.com/u/314131609?v=4" alt="Аватар" class="avatar" />
-  </div>
-  
-  <h1>m2xdev</h1>
-  
-  <!-- ИСПРАВЛЕНО: добавили span для печатной машинки -->
-  <p class="tagline"><span id="typed-text"></span></p>
-</header>
+      <div class="avatar-wrapper">
+        <img src="https://avatars.githubusercontent.com/u/314131609?v=4" alt="Аватар" class="avatar" />
+      </div>
+      
+      <h1>m2xdev</h1>
+      
+      <p class="tagline"><span id="typed-text"></span></p>
+    </header>
 
-   <!-- Био -->
+    <!-- Био -->
     <section class="card">
-      <h2>about me</h2>
-      <p>
+      <h2 data-i18n="aboutTitle">about me</h2>
+      <p data-i18n="aboutText">
         Learning web development and cybersecurity
       </p>
       <div class="terminal-status">
-        <div>&gt; status: building security tools &amp; waiting for 2027</div>
-        <div>&gt; snow: enabled</div>
+        <div>&gt; <span data-i18n="statusText">status: building security tools &amp; waiting for 2027</span></div>
+        <div id="snow-toggle-text" class="clickable-status">&gt; snow: enabled</div>
       </div>
     </section>
 
     <!-- Навыки -->
     <section class="card">
-      <h2>skills</h2>
+      <h2 data-i18n="skillsTitle">skills</h2>
       <ul class="skills">
         <li>python</li>
         <li>c++</li>
@@ -59,17 +65,16 @@
 
     <!-- Мои проекты -->
     <section class="card">
-      <h2>My Projects</h2>
+      <h2 data-i18n="projectsTitle">My Projects</h2>
       <div id="projects-container" class="projects">
-        <p>Loading projects...</p>
+        <p data-i18n="loadingProjects">Loading projects...</p>
       </div>
     </section>
 
-    <!-- links -->
+    <!-- Ссылки -->
     <section class="card">
-      <h2>Contact me</h2>
+      <h2 data-i18n="contactTitle">Contact me</h2>
       <div class="links">
-        <!-- ИСПРАВЛЕНО: добавили иконки и mailto -->
         <a href="https://github.com/m2xdev" target="_blank"><i class="fab fa-github"></i> GitHub</a>
         <a href="https://t.me/m2xdev" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
         <a href="mailto:m2xdevtsmc@gmail.com"><i class="fas fa-envelope"></i> Email</a>
