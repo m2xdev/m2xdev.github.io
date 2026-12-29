@@ -469,3 +469,39 @@ if (formRl && rlVisual) {
     renderRl(true);
   });
 }
+// 11. Эффект печати в окне терминала root@m2xdev:~
+var heroTermEl = document.getElementById("heroTerminal");
+if (heroTermEl) {
+  var termLines = Array.prototype.map.call(heroTermEl.querySelectorAll(".line"), function(el) {
+    return { text: el.textContent, cls: el.className };
+  });
+
+  heroTermEl.style.minHeight = heroTermEl.offsetHeight + "px";
+  heroTermEl.textContent = "";
+
+  var lIdx = 0, cIdx = 0, curLine = null;
+  function typeTermLine() {
+    if (lIdx >= termLines.length) {
+      var caret = document.createElement("span");
+      caret.className = "term-caret";
+      (heroTermEl.lastElementChild || heroTermEl).appendChild(caret);
+      return;
+    }
+    var item = termLines[lIdx];
+    if (cIdx === 0) {
+      curLine = document.createElement("span");
+      curLine.className = item.cls;
+      heroTermEl.appendChild(curLine);
+    }
+    cIdx++;
+    curLine.textContent = item.text.slice(0, cIdx);
+    if (cIdx >= item.text.length) {
+      lIdx++;
+      cIdx = 0;
+      setTimeout(typeTermLine, 120);
+    } else {
+      setTimeout(typeTermLine, 14);
+    }
+  }
+  typeTermLine();
+}

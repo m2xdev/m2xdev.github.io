@@ -510,3 +510,88 @@ body.dark .festive-tree {
   .card { padding: 18px; }
   .festive-tree { font-size: 56px; bottom: 14px; right: 14px; }
 }
+/* Лёгкая сетка на фоне (в твоих ледяных цветах) */
+body.dark {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Окно терминала root@m2xdev:~ */
+.term-window {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.term-window:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.term-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.term-head .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.term-title {
+  margin-left: 6px;
+}
+
+.term-prompt {
+  color: #3ddc84;
+  font-weight: 600;
+}
+
+.term-body {
+  padding: 18px 20px;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  background: var(--bg);
+}
+
+.term-body .line {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  opacity: 0.78;
+}
+
+.term-body .line.ok {
+  color: #3ddc84;
+  opacity: 1;
+}
+
+.term-body .line.warn {
+  color: #ffb454;
+  opacity: 1;
+}
+
+.term-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: #3ddc84;
+  vertical-align: -2px;
+  animation: termBlink 1s steps(1) infinite;
+}
+
+@keyframes termBlink {
+  50% { opacity: 0; }
+}

@@ -39,7 +39,24 @@
 
       <p class="tagline"><span id="typed-text"></span></p>
     </header>
-
+<!-- Терминал с кодом (как на старом сайте) -->
+    <section class="term-window">
+      <div class="term-head">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title"><span class="term-prompt">root@m2xdev</span>:~</span>
+      </div>
+      <div class="term-body" id="heroTerminal">
+        <span class="line">root@m2xdev:~$ whoami</span>
+        <span class="line ok">m2xdev — DevSec / Security Engineer / Frontend Developer</span>
+        <span class="line">root@m2xdev:~$ ./scan.sh --target=self --checklist owasp-top10</span>
+        <span class="line ok">[OK] XSS ............ xss-shield</span>
+        <span class="line ok">[OK] SQL Injection .. query-sql</span>
+        <span class="line ok">[OK] CSRF ........... csrf-shield</span>
+        <span class="line ok">[OK] Rate Limiting .. rate-limit-shield</span>
+        <span class="line warn">[!!] Labs ........... 3 labs for practice</span>
+        <span class="line">root@m2xdev:~$ <span class="term-caret"></span></span>
+      </div>
+    </section>
     <!-- Био -->
     <section class="card">
       <h2 data-i18n="aboutTitle">about me</h2>
