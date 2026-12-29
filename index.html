@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>m2xdev — profile</title>
-  
+
   <!-- Хакерский шрифт -->
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-  
+
   <!-- Иконки -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  
-  <!-- Твои стили -->
-  <link rel="stylesheet" href="style.css?v=2" />
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -34,9 +34,9 @@
       <div class="avatar-wrapper">
         <img src="https://avatars.githubusercontent.com/u/314131609?v=4" alt="Аватар" class="avatar" />
       </div>
-      
+
       <h1>m2xdev</h1>
-      
+
       <p class="tagline"><span id="typed-text"></span></p>
     </header>
 
@@ -72,6 +72,53 @@
       </div>
     </section>
 
+    <!-- Security Demo -->
+    <section class="card">
+      <h2>./security_demo.sh --interactive</h2>
+      <div class="demo-tabs" role="tablist">
+        <button class="demo-tab active" data-target="demo-xss" type="button">XSS</button>
+        <button class="demo-tab" data-target="demo-sqli" type="button">SQL Injection</button>
+        <button class="demo-tab" data-target="demo-csrf" type="button">CSRF</button>
+        <button class="demo-tab" data-target="demo-rl" type="button">Rate Limiting</button>
+      </div>
+
+      <div class="demo-panel active" id="demo-xss">
+        <p class="demo-desc" data-i18n="xssDesc">Checks input using xss-shield principles: dangerous HTML tags and event handlers are blocked.</p>
+        <form class="demo-form" id="formXss">
+          <textarea id="inputXss" rows="2" placeholder="Example: <img src=x onerror=alert(1)>"></textarea>
+          <button type="submit" class="demo-btn" data-i18n="checkBtn">Check</button>
+        </form>
+        <div class="demo-console" id="consoleXss"><span class="placeholder" data-i18n="waitInput">&gt; Waiting for input...</span></div>
+      </div>
+
+      <div class="demo-panel" id="demo-sqli">
+        <p class="demo-desc" data-i18n="sqliDesc">Simulates a parameterized query (query-sql): SQL injections are rejected before hitting the database.</p>
+        <form class="demo-form" id="formSqli">
+          <input id="inputSqli" type="text" placeholder="Example: admin' OR '1'='1">
+          <button type="submit" class="demo-btn" data-i18n="checkBtn">Check</button>
+        </form>
+        <div class="demo-console" id="consoleSqli"><span class="placeholder" data-i18n="waitInput">&gt; Waiting for input...</span></div>
+      </div>
+
+      <div class="demo-panel" id="demo-csrf">
+        <p class="demo-desc" data-i18n="csrfDesc">Double Submit Cookie simulation (csrf-shield). Try submitting with valid-token and without it.</p>
+        <form class="demo-form" id="formCsrf">
+          <input id="tokenCsrf" type="text" value="valid-token" placeholder="Leave empty or enter: valid-token">
+          <button type="submit" class="demo-btn" data-i18n="sendFormBtn">Submit form</button>
+        </form>
+        <div class="demo-console" id="consoleCsrf"><span class="placeholder" data-i18n="waitSubmit">&gt; Waiting for submit...</span></div>
+      </div>
+
+      <div class="demo-panel" id="demo-rl">
+        <p class="demo-desc" data-i18n="rlDesc">Rate limiting simulation (rate-limit-shield): max 5 requests per 10 seconds.</p>
+        <form class="demo-form" id="formRl">
+          <button type="submit" class="demo-btn" data-i18n="sendReqBtn">Send request</button>
+        </form>
+        <div class="rl-visual" id="rlVisual"></div>
+        <div class="demo-console" id="consoleRl"><span class="placeholder">&gt; 0 / 5 (10s window)</span></div>
+      </div>
+    </section>
+
     <!-- Ссылки -->
     <section class="card">
       <h2 data-i18n="contactTitle">Contact me</h2>
@@ -84,16 +131,16 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> m2xdev </p>
+    <p>© <span id="year"></span> m2xdev</p>
   </footer>
 
   <!-- Новогодняя ёлка -->
   <div class="festive-tree">🎄</div>
 
-  <!-- 1. Сначала подключаем библиотеку печатной машинки -->
+  <!-- 1. Библиотека печатной машинки -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.16/dist/typed.umd.js"></script>
-  
-  <!-- 2. И только ПОСЛЕ неё твой главный скрипт -->
-  <script src="script.js?v=3"></script>
+
+  <!-- 2. Главный скрипт -->
+  <script src="script.js?v=5"></script>
 </body>
 </html>

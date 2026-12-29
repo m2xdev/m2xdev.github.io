@@ -1,19 +1,19 @@
 /* --- Базовые переменные (светлая тема) --- */
 :root {
-  --bg: #e0f2fe;        /* Нежно-ледяной фон (светлая тема) */
-  --text: #0f172a;      /* Темно-синий текст */
-  --card: #ffffff;      /* Белые карточки */
-  --accent: #0284c7;    /* Ледяной синий */
+  --bg: #e0f2fe;
+  --text: #0f172a;
+  --card: #ffffff;
+  --accent: #0284c7;
   --border: #bae6fd;
   --glow: rgba(2, 132, 199, 0.15);
 }
 
-/* Тёмная тема (включается через JS) */
+/* Тёмная тема */
 body.dark {
-  --bg: #0b132b;        /* Глубокая зимняя ночь */
-  --text: #f8fafc;      /* Снежно-белый текст */
-  --card: #1c2541;      /* Темно-синие карточки */
-  --accent: #38bdf8;    /* Яркий неоновый лед */
+  --bg: #0b132b;
+  --text: #f8fafc;
+  --card: #1c2541;
+  --accent: #38bdf8;
   --border: #334155;
   --glow: rgba(56, 189, 248, 0.18);
 }
@@ -47,6 +47,11 @@ body {
   margin-bottom: 10px;
 }
 
+.avatar-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
 .avatar {
   position: relative;
   width: 120px;
@@ -55,6 +60,19 @@ body {
   border: 3px solid var(--accent);
   object-fit: cover;
   box-shadow: 0 0 20px var(--glow);
+}
+
+/* Шапка Деда Мороза */
+.avatar-wrapper::after {
+  content: '🎅';
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%) rotate(15deg);
+  font-size: 55px;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
 }
 
 .profile__header h1 {
@@ -68,7 +86,7 @@ body {
   font-size: 0.95rem;
 }
 
-/* Карточки в стиле терминала */
+/* Карточки */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -92,6 +110,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  word-break: break-word;
 }
 
 .card h2::before {
@@ -100,6 +119,30 @@ body {
 }
 
 .card p { line-height: 1.6; }
+
+/* Терминальный статус */
+.terminal-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  line-height: 1.7;
+}
+
+.clickable-status {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.clickable-status:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
 
 /* Навыки */
 .skills {
@@ -124,6 +167,206 @@ body {
   color: #fff;
   transform: translateY(-2px);
 }
+
+/* Сетка проектов */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.project-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 10px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--glow);
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-head h3 {
+  font-size: 1.02rem;
+  color: var(--accent);
+  word-break: break-word;
+  margin-bottom: 0;
+}
+
+.project-status {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.project-status.defense {
+  color: #3ddc84;
+  border-color: rgba(61, 220, 132, 0.45);
+}
+
+.project-status.lab {
+  color: #ffb454;
+  border-color: rgba(255, 180, 84, 0.45);
+}
+
+.project-lang {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.project-item p {
+  font-size: 0.83rem;
+  opacity: 0.85;
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+.project-item a {
+  font-size: 0.83rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent);
+  align-self: flex-start;
+  transition: color 0.2s;
+}
+
+.project-item a:hover {
+  color: var(--accent);
+}
+
+/* Security Demo */
+.demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.demo-tab {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.demo-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b132b;
+  font-weight: 600;
+}
+
+.demo-tab:not(.active):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.demo-panel { display: none; }
+.demo-panel.active { display: block; }
+
+.demo-desc {
+  font-size: 0.83rem;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.demo-form input,
+.demo-form textarea {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  resize: vertical;
+}
+
+.demo-form input:focus,
+.demo-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.demo-btn {
+  align-self: flex-start;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #0b132b;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.demo-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+
+.demo-console {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.82rem;
+  min-height: 64px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.demo-console .placeholder { opacity: 0.6; }
+.log-line { margin-bottom: 4px; word-break: break-word; }
+.log-line.ok .tag { color: #3ddc84; font-weight: 600; }
+.log-line.blocked .tag { color: #ff5c5c; font-weight: 600; }
+.log-line.warn .tag { color: #ffb454; font-weight: 600; }
+
+.rl-visual { display: flex; gap: 6px; margin-bottom: 10px; }
+.rl-bucket {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.rl-bucket.filled { background: rgba(56, 189, 248, 0.25); border-color: var(--accent); }
+.rl-bucket.over { background: rgba(255, 92, 92, 0.3); border-color: #ff5c5c; }
 
 /* Ссылки */
 .links {
@@ -201,91 +444,7 @@ footer {
   border-color: var(--accent);
 }
 
-/* Кликабельная строка снега */
-.clickable-status {
-  cursor: pointer;
-  user-select: none;
-  transition: opacity 0.2s;
-}
-
-.clickable-status:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* Мобильная адаптация */
-@media (max-width: 480px) {
-  .profile__header h1 { font-size: 1.5rem; }
-  .avatar { width: 100px; height: 100px; }
-  .card { padding: 18px; }
-}
-
-/* Сетка для проектов (в стиле ls ~/projects) */
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
-  margin-top: 10px;
-}
-
-/* Карточка отдельного проекта */
-.project-item {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 16px;
-  border-radius: 10px;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.project-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 0 15px var(--glow);
-}
-
-.project-item h3 {
-  font-size: 1.05rem;
-  margin-bottom: 8px;
-  color: var(--accent);
-  word-break: break-word;
-}
-
-/* Бейдж языка программирования в проекте */
-.project-lang {
-  display: inline-block;
-  font-size: 0.72rem;
-  color: var(--accent);
-  border: 1px solid var(--border);
-  background: var(--card);
-  padding: 2px 8px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-.project-item p {
-  font-size: 0.83rem;
-  opacity: 0.85;
-  margin-bottom: 14px;
-  flex-grow: 1;
-}
-
-.project-item a {
-  font-size: 0.83rem;
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 1px dashed var(--accent);
-  align-self: flex-start;
-  transition: color 0.2s;
-}
-
-.project-item a:hover {
-  color: var(--accent);
-}
-
-/* Стили для новогоднего снега */
+/* Снег */
 #snow-canvas {
   position: fixed;
   top: 0;
@@ -320,7 +479,7 @@ body.dark .festive-tree {
   filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
 }
 
-/* Всплывающее поздравление при клике на ёлку */
+/* Всплывающее поздравление */
 .tree-toast {
   position: fixed;
   bottom: 105px;
@@ -344,34 +503,10 @@ body.dark .festive-tree {
   transform: translateY(0);
 }
 
-/* Обертка для аватарки */
-.avatar-wrapper {
-  position: relative;
-  display: inline-block;
-}
-
-/* Шапка Деда Мороза */
-.avatar-wrapper::after {
-  content: '🎅';
-  position: absolute;
-  top: -35px;
-  left: 50%;
-  transform: translateX(-50%) rotate(15deg);
-  font-size: 55px;
-  z-index: 10;
-  pointer-events: none;
-  text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
-}
-
-/* Терминальный статус */
-.terminal-status {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: var(--accent);
-  line-height: 1.7;
+/* Мобильная адаптация */
+@media (max-width: 480px) {
+  .profile__header h1 { font-size: 1.5rem; }
+  .avatar { width: 100px; height: 100px; }
+  .card { padding: 18px; }
+  .festive-tree { font-size: 56px; bottom: 14px; right: 14px; }
 }
